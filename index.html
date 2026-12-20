@@ -10,15 +10,21 @@
 body{margin:0;background:#FFFFFF}
 a{color:#0E1E33;text-decoration:none}a:hover{color:#000000;text-decoration:underline}
 
+/* Small desktop: keep "Humberto Brandão, Ph.D." on one line beside the photo */
+@media (min-width: 925px) and (max-width: 1180px){
+.hero-name{font-size:calc(8.8vw - 41px)!important}
+}
 /* Tablet: photo above the text when the hero wraps */
-@media (max-width: 920px){
+@media (max-width: 924px){
 .hero{flex-wrap:wrap!important;gap:32px!important;padding-top:36px!important}
 .hero-photo{width:240px!important}
-.hero-text{padding-bottom:56px!important}
+.hero-name{font-size:60px!important}
+.hero-text{padding-bottom:56px!important;flex-basis:100%!important}
 }
 /* Phone */
 @media (max-width: 640px){
 .nav{padding:16px 20px!important;gap:10px!important}
+.nav{justify-content:flex-start!important}
 .nav-links{gap:6px 18px!important}
 .hero{padding:24px 20px 0!important;gap:24px!important}
 .hero-photo{width:168px!important}
@@ -36,8 +42,7 @@ a{color:#0E1E33;text-decoration:none}a:hover{color:#000000;text-decoration:under
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1A1F2B; background: #FFFFFF">
 <div style="background: #0E1E33; color: #FFFFFF">
-<nav class="nav" style="max-width: 1120px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="font-family: 'DM Serif Display', Georgia, serif; font-size: 22px; color: #FFFFFF">H. Brandão</a>
+<nav class="nav" style="max-width: 1120px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px">
 <div class="nav-links" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; letter-spacing: 0.04em">
 <a href="#awards" style="color: #D5DCE6">Awards</a>
 <a href="#career" style="color: #D5DCE6">Career</a>
@@ -52,7 +57,7 @@ a{color:#0E1E33;text-decoration:none}a:hover{color:#000000;text-decoration:under
 <img class="hero-photo" src="humberto.jpg" alt="Portrait of Humberto Brandão" style="width: 340px; aspect-ratio: 4 / 5; flex: none; object-fit: cover; object-position: 50% 30%; display: block">
 <div class="hero-text" style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-bottom: 72px">
 <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: #C9A86A">QUANTITATIVE RESEARCH · MACHINE LEARNING · OPTIMIZATION</span>
-<h1 class="hero-name" style="margin: 0; font-family: 'DM Serif Display', Georgia, serif; font-size: 72px; line-height: 1.02; font-weight: 400">Humberto Brandão</h1>
+<h1 class="hero-name" style="margin: 0; font-family: 'DM Serif Display', Georgia, serif; font-size: 62px; line-height: 1.02; font-weight: 400">Humberto Brandão, Ph.D.</h1>
 <p class="hero-lede" style="margin: 0; font-size: 19px; line-height: 1.65; color: #D5DCE6">Humberto Brandão is a quantitative researcher who works with machine learning and combinatorial optimization applied to financial markets, with a focus on high-frequency trading. Since 2021, he has been a partner and principal quantitative researcher at Alphabot, where he develops trading algorithms.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
 <a href="https://www.linkedin.com/in/brandaohumberto/" style="padding: 14px 22px; background: #C9A86A; color: #0E1E33; font-weight: 600; font-size: 15px; border-radius: 2px">View LinkedIn</a>
