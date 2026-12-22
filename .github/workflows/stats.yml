@@ -1,0 +1,50 @@
+# Updates the data behind https://brandao.org/stats every 10 minutes.
+# It reads the GoatCounter API (secret GOATCOUNTER_TOKEN, read-only key) and
+# publishes data.json on the "stats-data" branch, which the page loads.
+# The site itself (branch main) is not rebuilt.
+name: Update site statistics
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Get the build script
+        run: curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/.github/scripts/build_stats.py" -o build_stats.py
+
+      - name: Fetch statistics from GoatCounter
+        id: fetch
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: |
+          if [ -z "$GOATCOUNTER_TOKEN" ]; then
+            echo "The GOATCOUNTER_TOKEN secret is not set yet; nothing to do."
+            exit 0
+          fi
+          python3 build_stats.py data.json
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - name: Publish data.json on the stats-data branch
+        if: steps.fetch.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir pub && cp data.json pub/ && cd pub
+          git init -q -b stats-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -q -m "Update site statistics"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" stats-data
