@@ -1,0 +1,28 @@
+variaveis
+      matriz numerico original[3,2]
+      matriz numerico transposta[2,3]
+      numerico linha, coluna
+inicio
+      //lendo a matriz orginal do teclado
+      para linha de 1 ate 3
+            para coluna de 1 ate 2
+                  escrever "Digite a posicao: original[", linha, ", ", coluna, "]"
+                  ler original[ linha, coluna ]
+            proximo
+      proximo
+
+      //calculando a matriz transposta
+      para linha de 1 ate 3
+            para coluna de 1 ate 2
+                  transposta[ coluna, linha ] := original[ linha, coluna ]            
+            proximo 
+      proximo 
+
+      //escrevendo a matriz transposta na tela
+      para linha de 1 ate 2 //agora sao 2 linhas
+            para coluna de 1 ate 3 //agora sao 3 colunas
+                  escrever "transposta[", linha, ", ", coluna, "]" 
+                  escrever transposta[ linha, coluna ]
+            proximo 
+      proximo 
+fim
