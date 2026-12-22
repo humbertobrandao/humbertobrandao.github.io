@@ -1,0 +1,5 @@
+# brandao.org
+# The statistics page (/stats) is public, but it must not be crawled,
+# indexed or used by search engines, AI crawlers or any other robot.
+User-agent: *
+Disallow: /stats
